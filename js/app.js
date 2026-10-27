@@ -2,7 +2,7 @@
   'use strict';
 
   const { STRETCHES, AREAS, POS, POS_ORDER, byId } = window.LIB;
-  const VERSION = '2.3.0';
+  const VERSION = '2.4.0';
 
   // ───────────────────────── helpers
   const $ = (s, el = document) => el.querySelector(s);

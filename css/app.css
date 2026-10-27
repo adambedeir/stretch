@@ -380,19 +380,15 @@ h1, h2, h3, h4, p { margin: 0; }
 
 /* ───────────────── figures */
 .fg { --fig-hl: var(--tint, var(--accent)); }
-.fg path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.fg .fg-near { stroke: var(--fig); }
-.fg .fg-far { stroke: var(--fig-far); }
-.fg .fg-hl { stroke: var(--fig-hl); }
-.fg .fg-glow { stroke: var(--fig-hl); opacity: 0.22; }
-.fg .fg-gap { stroke: var(--fig-bg); }
-.fg .fg-gap-fill { fill: var(--fig-bg); }
-.fg .fg-head, .fg path.fg-fill { fill: var(--fig); }
-.fg path.fg-fill-hl { fill: var(--fig-hl); }
-.fg .fg-hl-fill { fill: var(--fig-hl); }
-.fg .fg-glow-fill { fill: var(--fig-hl); opacity: 0.22; }
-.fg .fg-prop { stroke: var(--fig-prop); }
-.fg .fg-floor { stroke: var(--fig-floor); }
+.fg path, .fg rect { stroke-linecap: round; stroke-linejoin: round; }
+.fg .fg-b { fill: var(--fig); }
+.fg .fg-d { fill: var(--fig-far); }
+.fg .fg-ol { fill: var(--fig-bg); stroke: var(--fig-bg); stroke-width: 3; }
+.fg .fg-hl { fill: var(--fig-hl); }
+.fg .fg-glow { fill: var(--fig-hl); stroke: var(--fig-hl); stroke-width: 5; opacity: 0.28; }
+.fg .fg-prop { fill: var(--fig-prop); }
+.fg .fg-prop-top { fill: color-mix(in srgb, var(--fig-prop), #fff 10%); }
+.fg .fg-floor { fill: none; stroke: var(--fig-floor); }
 .fg .fg-mat { fill: color-mix(in srgb, var(--fig-bg) 70%, #000); stroke: rgba(255, 255, 255, 0.06); stroke-width: 1.5; }
 
 /* ───────────────── player */
