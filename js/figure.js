@@ -277,7 +277,7 @@
   // Highlight names:
   //   side view: chest abs upperback lowerback spine glute hipfront neck, lat1, hipflex1 (front of hip
   //     and thigh), delt1f / delt1b (front / rear of the shoulder)
-  //   front view: chest side1 neck1 trap1 delt1
+  //   front view: chest (or chest1 for one side) side1 neck1 trap1 delt1
   //   any view: the LIMB_MUSCLES names with a limb number (ham1, calf2, biceps1 ...), or a whole
   //     segment (a1u a1l a1h l1u l1l l1f), optionally with + or - for one side of it.
   function highlights(F, G, names) {
@@ -325,7 +325,11 @@
           torso(0.86, 1.03, -1);
         } else if (base === 'deltf' || base === 'deltb') spot(mv(F.S1, F.sp.tan(0.9) + (base === 'deltf' ? -90 : 90), 3.2), 3.6);
       } else {
-        if (base === 'chest') { torso(0.6, 0.86, 1, 0.12, 0.85); torso(0.6, 0.86, -1, 0.12, 0.85); }
+        if (base === 'chest') {
+          // chest1 / chest2 mark one side only, for stretches done a side at a time
+          if (!m || n === 1) torso(0.6, 0.86, 1, 0.12, 0.85);
+          if (!m || n === 2) torso(0.6, 0.86, -1, 0.12, 0.85);
+        }
         else if (base === 'side') torso(0.14, 0.88, kk);
         else if (base === 'neck') {
           const [A, B] = F.neck;

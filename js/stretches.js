@@ -16,9 +16,9 @@
   const STAND = { a1: [4, 2], a2: [-3, -1], l1: [0, 0], l2: [0, 0] };
   const FSTAND = { view: 'front', a1: [-8, -4], a2: [8, 4], l1: [-2, -1], l2: [2, 1] };
   const CHAIR = { l1: [88, 2, 90], l2: [87.5, 5, 90], a1: [8, 67], a2: [6, 65], props: [{ k: 'chair', at: 'H' }] };
-  const FCHAIR = { view: 'front', l1: [-64, -2], l2: [64, 2], sl1: [0.52, 1], sl2: [0.52, 1],
+  const FCHAIR = { view: 'front', l1: [-30, -2], l2: [30, 2], sl1: [0.45, 1], sl2: [0.45, 1],
     a1: { to: 'l1k', off: [0, -5], bend: -1, end: 0, sc: [1, 1, 0.6] }, a2: { to: 'l2k', off: [0, -5], bend: 1, end: 0, sc: [1, 1, 0.6] },
-    props: [{ k: 'seat', at: 'H', w: 68, bh: 44 }] };
+    props: [{ k: 'seat', at: 'H', w: 54, bh: 44 }] };
   const SIT = { l1: [84.5, 91], l2: [84.5, 91], a1: { to: 'H', off: [-4, 4.8], bend: 1, end: -90 }, a2: { to: 'H', off: [-3, 4.8], bend: 1, end: -90 } };
   const FSIT = { view: 'front', a1: [-14, -6], a2: [14, 6] };
   const QUAD = { t: 111.5, l1: [0, -87, -88], l2: [0, -87, -88],
@@ -52,7 +52,7 @@
       steps: ['Sit tall and turn your nose 45° toward one armpit.', 'Place that hand on the back of your head.', 'Gently nod down toward the armpit.'],
       feel: 'Behind the neck on the opposite side, down toward the shoulder blade.',
       avoid: 'Yanking with the hand. Let its weight do the work.',
-      pose: P(CHAIR, { h: 122, a2: { to: 'hc', r: 12, a: 100, bend: -1, end: 10, endRel: true }, hl: ['neck'] }),
+      pose: P(CHAIR, { h: 122, a1: { to: 'hc', r: 12.5, a: 120, bend: -1, end: 170, endRel: true }, z: ['l2', 'a2', 'torso', 'a1', 'head', 'l1'], hl: ['neck'] }),
       from: { h: 170 } },
 
     { id: 'neck-flex', name: 'Hands-behind-head neck stretch', areas: ['neck', 'upperback'], focus: ['Back of neck', 'Upper back'],
@@ -60,7 +60,7 @@
       steps: ['Interlace your fingers behind your head.', 'Let your chin drop toward your chest.', 'Let your elbows drop forward and relax.'],
       feel: 'Down the back of the neck and between the shoulder blades.',
       avoid: 'Pulling hard on your head. The arms are just heavy, not pulling.',
-      pose: P(STAND, { h: 132, a1: { to: 'hc', r: 12, a: 104, bend: -1, end: 14, endRel: true }, a2: { to: 'hc', r: 11.5, a: 110, bend: -1, end: 20, endRel: true }, hl: ['neck', 'upperback'] }),
+      pose: P(STAND, { h: 128, a1: { to: 'hc', r: 12.5, a: 118, bend: -1, end: 168, endRel: true }, a2: { to: 'hc', r: 12.5, a: 126, bend: -1, end: 176, endRel: true }, z: ['l2', 'a2', 'torso', 'a1', 'head', 'l1'], hl: ['neck', 'upperback'] }),
       from: { h: 174 } },
 
     // ─────────────── Shoulders, chest, arms ───────────────
@@ -77,16 +77,16 @@
       steps: ['Put your forearm on a door frame, elbow at shoulder height.', 'Step the same-side foot forward.', 'Turn your chest gently away from the arm.'],
       feel: 'Across the front of the chest and the front of the shoulder.',
       avoid: 'Shrugging. Keep the shoulder blade drawn down and back.',
-      pose: P(STAND, { t: 168, a1: { to: 'l1a', off: [-23.4, -121], bend: 1, end: 180, sc: [0.6, 1, 1] }, a2: [6, 4], l1: [16, 16, 90], l2: [-16, -16, 90], hl: ['chest', 'delt1f'], props: [{ k: 'wall', at: 'a1e', side: -1 }] }),
-      from: { t: 172 } },
+      pose: P(FSTAND, { sw: 0.78, a1: { to: 'l1a', off: [-27, -123.2], bend: 1, end: 180 }, a2: [10, 6], hl: ['chest1', 'delt1'], props: [{ k: 'wall', at: 'a1w', side: -1 }] }),
+      from: { sw: 1 } },
 
     { id: 'wall-pec', name: 'Straight-arm wall chest stretch', areas: ['chest', 'arms', 'biceps', 'frontdelt'], focus: ['Pecs', 'Biceps'],
       pos: 'stand', hold: 30, sides: true,
       steps: ['Stand side-on to a wall, arm straight back at shoulder height, palm on the wall.', 'Slowly turn your feet and chest away from the wall.', 'Stop when you feel a strong, easy pull.'],
       feel: 'Chest, front shoulder and down the biceps.',
       avoid: 'Letting the hand slide up. Keep it at shoulder height.',
-      pose: P(STAND, { a1: { to: 'l1a', off: [-40.8, -101.3], bend: 1, end: 180, sc: [0.85, 0.85] }, a2: [4, 2], hl: ['chest', 'biceps1', 'delt1f'], props: [{ k: 'wall', at: 'a1w', side: -1 }] }),
-      from: { t: 183 } },
+      pose: P(FSTAND, { sw: 0.74, a1: { to: 'l1a', off: [-49, -100.2], bend: 1, end: 180 }, a2: [10, 6], hl: ['chest1', 'biceps1', 'delt1'], props: [{ k: 'wall', at: 'a1w', side: -1 }] }),
+      from: { sw: 1 } },
 
     { id: 'clasp-behind', name: 'Hands-clasped chest opener', areas: ['chest', 'shoulders', 'frontdelt'], focus: ['Pecs', 'Front delts'],
       pos: 'stand', hold: 30, sides: false,
@@ -125,8 +125,8 @@
       steps: ['Stand side-on to a wall, arm straight back just below shoulder height.', 'Turn your thumb down, palm flat on the wall.', 'Rotate your body away until you feel the arm stretch.'],
       feel: 'Down the front of the arm, from shoulder to forearm.',
       avoid: 'Bending the elbow. Keep the arm long.',
-      pose: P(STAND, { a1: { to: 'l1a', off: [-43.9, -88.7], bend: 1, end: -90, sc: [0.95, 0.95, 0.4] }, a2: [4, 2], hl: ['biceps1', 'forearm1', 'delt1f'], props: [{ k: 'wall', at: 'a1t', side: -1 }] }),
-      from: { t: 183 } },
+      pose: P(FSTAND, { sw: 0.74, a1: { to: 'l1a', off: [-48.5, -92], bend: 1, end: 0, sc: [1, 1, 0.75] }, a2: [10, 6], hl: ['biceps1', 'forearm1', 'delt1'], props: [{ k: 'wall', at: 'a1w', side: -1 }] }),
+      from: { sw: 1 } },
 
     { id: 'eagle-arms', name: 'Eagle arms', areas: ['upperback', 'shoulders', 'reardelt'], focus: ['Between shoulder blades', 'Rear delts'],
       pos: 'stand', hold: 30, sides: true, calm: true,
@@ -142,8 +142,8 @@
       steps: ['Start on hands and knees.', 'Slide one arm under your body, palm up.', 'Lower that shoulder and the side of your head to the floor.'],
       feel: 'Across the back of the shoulder and through the upper back.',
       avoid: 'Shifting your hips sideways. Keep them stacked over your knees.',
-      pose: P(QUAD, { t: 51, c: 0.15, h: 102, face: false, a2: [50, 88, 90], sa2: [0.45, 0.4, 0.5], a1: { to: 'l1k', off: [52, 2.1], bend: 1, end: 88 }, z: ['l2', 'torso', 'head', 'a2', 'l1', 'a1'], hl: ['upperback', 'delt1b'] }),
-      from: { t: 111.5, c: 0, h: 120, a2: [0, 0, 88], sa2: [1, 1, 1], a1: { to: 'l1k', off: [37.5, 2.1], bend: 1, end: 88 } } },
+      pose: P(QUAD, { t: 49, c: 0.2, h: 108, face: false, a1: [-70, -86, -88], sa1: [0.5, 0.45, 0.6], a2: { to: 'l1k', off: [58, 2.1], bend: 1, end: 88, sc: [0.9, 0.9] }, hl: ['upperback', 'delt1b'] }),
+      from: { t: 111.5, c: 0, h: 120, a1: [0, 0, 88], sa1: [1, 1, 1], a2: { to: 'l1k', off: [37.5, 2.1], bend: 1, end: 88, sc: [1, 1] } } },
 
     { id: 'childs-pose', name: "Child's pose", areas: ['lowerback', 'upperback', 'glutes'], focus: ['Lower back', 'Lats'],
       pos: 'kneel', hold: 60, sides: false, calm: true,
@@ -158,7 +158,7 @@
       steps: ["Settle into child's pose.", 'Walk both hands over to one side.', 'Sink the opposite hip back and breathe into that side.'],
       feel: 'Long through the side of the torso, armpit to hip.',
       avoid: 'Lifting your hips. Keep them heavy toward your heels.',
-      pose: { view: 'top', t: -110, c: 0.8, l1: [-96, 90, 90], l2: [-100, 92, 90], sl1: [0.9, 1, 0.7], sl2: [0.9, 1, 0.7], a1: [-132, -136], a2: [-138, -142], z: ['l2', 'l1', 'torso', 'head', 'a2', 'a1'], hl: ['side1'] },
+      pose: { view: 'top', t: -100, c: 1.1, l1: [-70, 108, 90], l2: [-110, 72, 90], sl1: [0.85, 0.9, 0.7], sl2: [0.85, 0.9, 0.7], a1: [-122, -130], a2: [-134, -142], z: ['l2', 'l1', 'torso', 'head', 'a2', 'a1'], hl: ['side1'] },
       from: { t: -90, c: 0, a1: [-94, -94], a2: [-86, -86] } },
 
     { id: 'puppy', name: 'Puppy pose', areas: ['upperback', 'shoulders', 'chest'], focus: ['Lats', 'Shoulders', 'Chest'],
@@ -255,16 +255,16 @@
       steps: ['Lie on your back.', 'Hug both knees in toward your chest.', 'Let your lower back flatten and relax into the floor.'],
       feel: 'A gentle release across the lower back and seat.',
       avoid: 'Lifting your head. Keep it resting on the floor.',
-      pose: P(LIE, { l1: [230, 100], l2: [228, 98], a1: { to: 'l1k', off: [5, 3], bend: -1, end: 100 }, a2: { to: 'l2k', off: [5, 3], bend: -1, end: 100 }, hl: ['lowerback', 'glute'] }),
-      from: { l1: [195, 105], l2: [193, 103] } },
+      pose: P(LIE, { l1: [240, 98], l2: [237, 95], a1: { to: 'l1k', off: [5, 3], bend: -1, end: 100 }, a2: { to: 'l2k', off: [5, 3], bend: -1, end: 100 }, hl: ['lowerback', 'glute'] }),
+      from: { l1: [200, 104], l2: [197, 101] } },
 
     { id: 'single-knee', name: 'Single knee to chest', areas: ['lowerback', 'glutes', 'hipflexors'], focus: ['Lower back', 'Glutes', 'Hip flexors'],
       pos: 'lie', hold: 30, sides: true, calm: true,
       steps: ['Lie on your back with both legs long.', 'Hug one knee into your chest.', 'Press the other leg gently into the floor.'],
       feel: 'Glute and lower back of the bent leg, front of the hip of the straight leg.',
       avoid: 'Letting the straight leg lift. Keep it heavy.',
-      pose: P(LIE, { l1: [230, 100], a1: { to: 'l1k', off: [5, 3], bend: -1, end: 100 }, a2: { to: 'l1k', off: [6, 2], bend: -1, end: 100 }, hl: ['glute', 'lowerback', 'hipflex2'] }),
-      from: { l1: [195, 105] } },
+      pose: P(LIE, { l1: [240, 98], a1: { to: 'l1k', off: [5, 3], bend: -1, end: 100 }, a2: { to: 'l1k', off: [6, 2], bend: -1, end: 100 }, hl: ['glute', 'lowerback', 'hipflex2'] }),
+      from: { l1: [200, 104] } },
 
     { id: 'supine-twist', name: 'Lying spinal twist', areas: ['lowerback', 'glutes', 'chest'], focus: ['Lower back', 'Obliques'],
       pos: 'lie', hold: 45, sides: true, calm: true,
@@ -369,7 +369,7 @@
       steps: ['Lie on your back, knees bent.', 'Cross one ankle over the opposite knee.', 'Pull the bottom thigh toward your chest.'],
       feel: 'Deep in the seat of the crossed leg.',
       avoid: 'Lifting your head and shoulders. Use a towel around the thigh if you cannot reach.',
-      pose: P(LIE, { l2: [212, 122, 210], l1: { to: 'l2k', off: [-3, 3], bend: 1, sc: [0.7, 0.55] }, a1: { to: 'l2k', off: [5, 5], bend: -1 }, a2: { to: 'l2k', off: [6, 6], bend: -1 }, hl: ['glute'] }),
+      pose: P(LIE, { l2: [215, 98, 190], l1: { to: 'l2k', off: [-3, 3], bend: 1, sc: [0.7, 0.55] }, a1: { to: 'l2k', off: [5, 5], bend: -1 }, a2: { to: 'l2k', off: [6, 6], bend: -1 }, hl: ['glute'] }),
       from: { l2: [143, 0, 90] } },
 
     { id: 'figure4-chair', name: 'Seated figure-4', areas: ['glutes'], focus: ['Glutes', 'Piriformis'],
@@ -393,8 +393,8 @@
       steps: ['Lie on your back and draw your knees toward your armpits.', 'Hold the outsides of your feet or ankles.', 'Gently pull the knees down; rock side to side if it feels good.'],
       feel: 'Inner thighs, groin and the lower back.',
       avoid: 'Lifting your tailbone off the floor.',
-      pose: P(LIE, { l1: [215, 180], l2: [213, 178], a1: { to: 'l1a', off: [-2, -5], bend: -1, end: 180 }, a2: { to: 'l2a', off: [-2, -5], bend: -1, end: 180 }, hl: ['l1u-', 'glute'] }),
-      from: { l1: [198, 178], l2: [196, 176] } },
+      pose: P(LIE, { l1: [250, 182], l2: [240, 172], a1: { to: 'l1a', off: [-2, -5], bend: -1, end: 180 }, a2: { to: 'l2a', off: [-2, -5], bend: -1, end: 180 }, hl: ['l1u-', 'glute'] }),
+      from: { l1: [226, 176], l2: [218, 168] } },
 
     { id: 'standing-figure4', name: 'Standing figure-4', areas: ['glutes'], focus: ['Glutes'],
       pos: 'stand', hold: 30, sides: true,
@@ -434,8 +434,8 @@
       steps: ['Step your feet wide, toes forward.', 'Hinge at the hips and fold forward.', 'Rest your hands on the floor or hold your ankles.'],
       feel: 'Inner thighs and the backs of the legs.',
       avoid: 'Rounding from the upper back first. Lead with your hips.',
-      pose: P(FSTAND, { ts: -0.72, h: 0, l1: [-24, -24], l2: [24, 24], a1: { to: 'l1a', off: [6, -9], bend: -1, end: 0 }, a2: { to: 'l2a', off: [-6, -9], bend: 1, end: 0 }, z: ['l2', 'l1', 'torso', 'head', 'a2', 'a1'], hl: ['adductor1', 'adductor2'] }),
-      from: { ts: -0.25 } },
+      pose: P(FSTAND, { ts: -0.72, h: 0, l1: [-24, -24], l2: [24, 24], a1: [-6, 4, 0], a2: [6, -4, 0], sa1: [0.5, 0.5, 0.6], sa2: [0.5, 0.5, 0.6], z: ['l2', 'l1', 'torso', 'head', 'a2', 'a1'], hl: ['adductor1', 'adductor2'] }),
+      from: { ts: -0.5, sa1: [0.7, 0.7, 0.6], sa2: [0.7, 0.7, 0.6] } },
 
     { id: 'side-lunge', name: 'Side lunge', areas: ['adductors', 'glutes'], focus: ['Inner thighs'],
       pos: 'stand', hold: 30, sides: true,
@@ -459,16 +459,16 @@
       steps: ['Sit with your legs straight out in front.', 'Hinge forward from your hips, not your lower back.', 'Reach toward your feet and let your head relax.'],
       feel: 'The backs of the legs, from the knees to the hips.',
       avoid: 'Yanking yourself forward. Let each breath out take you a little deeper.',
-      pose: P(SIT, { t: 116, c: 0.35, h: 102, a1: { to: 'l1a', off: [-1, -5], bend: 1, end: 120 }, a2: { to: 'l2a', off: [-2, -5], bend: 1, end: 120 }, hl: ['ham1', 'calf1', 'lowerback'] }),
-      from: { t: 168, c: 0.05, h: 172 } },
+      pose: P(SIT, { t: 126, c: 0.45, h: 96, a1: { to: 'l1t', off: [-2, 2], bend: 1, end: 100, sc: [0.84, 0.84] }, a2: { to: 'l2t', off: [-3, 2], bend: 1, end: 100, sc: [0.84, 0.84] }, hl: ['ham1', 'calf1', 'lowerback'] }),
+      from: { t: 168, c: 0.05, h: 172, a1: { to: 'l1t', off: [-2, 2], bend: 1, end: 100, sc: [1, 1] }, a2: { to: 'l2t', off: [-3, 2], bend: 1, end: 100, sc: [1, 1] } } },
 
     { id: 'single-leg-fold', name: 'Single-leg seated fold', areas: ['hamstrings', 'lowerback'], focus: ['Hamstrings'],
       pos: 'sit', hold: 30, sides: true, calm: true,
       steps: ['Sit with one leg straight; bring the other foot to its inner thigh.', 'Turn to face the straight leg.', 'Hinge forward over it.'],
       feel: 'The back of the straight leg.',
       avoid: 'Locking the knee hard. Keep a micro-bend.',
-      pose: P(SIT, { t: 118, c: 0.3, h: 104, l2: [86, -80, -90], sl2: [0.65, 0.2, 0.3], a1: { to: 'l1a', off: [-1, -5], bend: 1, end: 120 }, a2: { to: 'l1a', off: [-3, -6], bend: 1, end: 120 }, hl: ['ham1'] }),
-      from: { t: 168, c: 0.05, h: 172 } },
+      pose: P(SIT, { t: 126, c: 0.45, h: 96, l2: [86, -80, -90], sl2: [0.65, 0.2, 0.3], a1: { to: 'l1t', off: [-2, 2], bend: 1, end: 100, sc: [0.84, 0.84] }, a2: { to: 'l1t', off: [-4, 1], bend: 1, end: 100, sc: [0.84, 0.84] }, hl: ['ham1'] }),
+      from: { t: 168, c: 0.05, h: 172, a1: { to: 'l1t', off: [-2, 2], bend: 1, end: 100, sc: [1, 1] }, a2: { to: 'l1t', off: [-4, 1], bend: 1, end: 100, sc: [1, 1] } } },
 
     { id: 'lying-hamstring', name: 'Lying hamstring stretch', areas: ['hamstrings'], focus: ['Hamstrings'],
       pos: 'lie', hold: 45, sides: true, calm: true,
@@ -516,8 +516,8 @@
       steps: ['Hands on a wall, back foot a short step behind.', 'Bend both knees, keeping the back heel down.', 'Sink until you feel the lower calf.'],
       feel: 'Low in the calf toward the Achilles.',
       avoid: 'Letting the back heel lift.',
-      pose: { t: 163, l1: [10, -20, 90], l2: { to: 'l1a', off: [12.4, -0.3], bend: 1, end: 90 }, a1: { to: 'l1a', off: [57.9, -101.5], bend: -1, end: 180 }, a2: { to: 'l1a', off: [57.9, -99.8], bend: -1, end: 180 }, hl: ['soleus1'], props: [{ k: 'wall', at: 'a1w', side: 1 }] },
-      from: { t: 170, l1: [6, -12, 90] } },
+      pose: { t: 163, l1: [16, -28, 90], l2: { to: 'l1a', off: [18, -0.3], bend: 1, end: 90 }, a1: { to: 'l1a', off: [57.9, -101.5], bend: -1, end: 180 }, a2: { to: 'l1a', off: [57.9, -99.8], bend: -1, end: 180 }, hl: ['soleus1'], props: [{ k: 'wall', at: 'a1w', side: 1 }] },
+      from: { t: 170, l1: [9, -15, 90] } },
 
     { id: 'toe-wall-calf', name: 'Toes-up-the-wall calf stretch', areas: ['calves'], focus: ['Calves', 'Achilles'],
       pos: 'stand', hold: 30, sides: true,
